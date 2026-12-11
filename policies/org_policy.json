@@ -273,7 +273,7 @@
         {
             "name": "constraints/compute.storageResourceUseRestrictions",
             "displayName": "Compute Storage resource use restrictions (Compute Engine disks, images, and snapshots)",
-            "description": "This list constraint defines a set of projects that are allowed to use Compute Engine's storage resources. By default, anyone with appropriate Cloud IAM permissions can access Compute Engine resources. When using this constraint, users must have Cloud IAM permissions, and they must not be restricted by the constraint to access the resource. Projects, folders, and organizations specified in allowed or denied lists must be in the form: under:projects/PROJECT_ID, under:folders/FOLDER_ID, under:organizations/ORGANIZATION_ID. ",
+            "description": "This list constraint defines a set of projects that are allowed to use Compute Engine's storage resources. By default, anyone with appropriate Cloud IAM permissions can access Compute Engine resources. When using this constraint, users must have Cloud IAM permissions, and they must not be restricted by the constraint to access the resource. Projects, folders, and organizations specified in allowed or denied lists must be in the form: under:projects/PROJECT_ID, under:folders/FOLDER_ID, under:organizations/ORGANIZATION_ID. This constraint restricts the creation of backup data created by Backup and DR. To avoid backup failures, add under:folders/238813353932 to your list of allowed folders. For more information, see https://docs.cloud.google.com/backup-disaster-recovery/docs/backup-vault-issues#constraint",
             "constraintDefault": "ALLOW",
             "listConstraint": {
                 "supportsUnder": true
@@ -998,6 +998,13 @@
             "description": "This list constraint defines the set of computer use tool safety policies allowed or denied to be disabled in Vertex AI generative APIs. By default, all computer use tool safety policies are allowed to be disabled. Valid values are: FINANCIAL_TRANSACTIONS, SENSITIVE_DATA_MODIFICATION, COMMUNICATION_TOOL, ACCOUNT_CREATION, DATA_MODIFICATION, USER_CONSENT_MANAGEMENT, and LEGAL_TERMS_AND_AGREEMENTS.",
             "constraintDefault": "ALLOW",
             "listConstraint": {}
+        },
+        {
+            "name": "constraints/vertexai.disableAPIStorage",
+            "displayName": "Disable API storage in Vertex AI generative APIs",
+            "description": "This boolean constraint, when enforced, disables server-side storage of request and response payloads in Vertex AI generative APIs such as the Interactions API (for example, by rejecting requests with store=true or background=true). By default, API storage is allowed.",
+            "constraintDefault": "ALLOW",
+            "booleanConstraint": {}
         },
         {
             "name": "constraints/agenticapplications.managed.allowedExternalDataSources",
